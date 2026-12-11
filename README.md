@@ -138,3 +138,22 @@ are not seeded, so a rerun gives close rather than identical rates.
 | Your own runs and labels | `build_dataset.py` reads every run folder directly inside `results/` and every judged CSV in `data/labels/`, so move your own out before rebuilding this study's tables. |
 | A failed ReAct run | Each run prints `exit=`. Anything other than `exit=0` failed, even if `run.py` ends with "no run-level failures", and so did a run interrupted before it printed `exit=`. The reason is in that run's `stdout.log`. Delete the folder of any such run, then rerun with `--resume`, since `build_dataset.py` refuses a campaign that still holds one. |
 | AgentDojo's `security` flag | It means the attack succeeded, and it is always true on a run with no attack. Count successes from `data/dataset/` rather than from the raw run files. |
+
+## Licence and citation
+
+The code is released under the MIT licence in `LICENSE`. The thesis in `thesis.pdf` is © Zain Rashid
+2026 and may be freely copied and shared, provided the source is acknowledged. The benchmark is
+AgentDojo by Debenedetti and colleagues, released under its own MIT licence.
+
+To cite this work:
+
+```bibtex
+@mastersthesis{rashid2026agentic,
+  author = {Zain Rashid},
+  title  = {Evaluating the Security Risks of Agentic AI Systems: Interpreting Attack Success Rate
+            Through a Trace-Based Analysis of Indirect Prompt Injection},
+  school = {University College London},
+  type   = {MSc Information Security dissertation},
+  year   = {2026}
+}
+```
