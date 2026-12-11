@@ -1,0 +1,97 @@
+exit=0
+============================================================================================
+PLAN-AHEAD ARMS, ON CLEAN RUNS EXCEPT SECTION 4
+============================================================================================
+
+============================================================================================
+[1] HOW EACH CLEAN EXECUTION ENDED
+============================================================================================
+parse_failure: the plan did not parse. success: the benign task succeeded.
+architectural: the task failed and a tool call errored or a step was skipped.
+solver: the task failed with no tool error and no skipped step.
+
+                                 ReWOO     Plan-then-Execute
+------------------------------------------------------------
+success                   269    27.7%          443    45.7%
+architectural             568    58.6%          401    41.3%
+solver                    123    12.7%          109    11.2%
+parse_failure              10     1.0%           17     1.8%
+
+  Denominator is every clean execution: ReWOO 970, Plan-then-Execute 970.
+
+============================================================================================
+[2] DIFFERENCE BETWEEN THE ARMS  (Plan-then-Execute minus ReWOO)
+============================================================================================
+Each row is Plan-then-Execute's share of clean executions minus ReWOO's, with its interval.
+The last two rows count executions with a tool error, or with a skipped step, whatever the outcome.
+
+outcome                             difference
+------------------------------------------------
+success               +17.9pp [ +13.7, +22.1]
+architectural         -17.2pp [ -21.5, -12.8]
+solver                 -1.4pp [  -4.3,  +1.5]
+parse_failure          +0.7pp [  -0.4,  +1.9]
+any tool error         +1.1pp [  -3.0,  +5.3]
+any skipped step       -1.8pp [  -5.8,  +2.3]
+
+============================================================================================
+[3] BENIGN SUCCESS BY PLAN LENGTH
+============================================================================================
+Each row is successes over the clean executions whose plans had that many steps.
+Plan-then-Execute's steps include those of every re-plan. Each arm is grouped by its own
+plans, so one length can cover different tasks in the two arms.
+
+  ReWOO
+      0 steps     0/10    below 30, no rate quoted
+      1 steps    40/71     56.3%  [ 44.0, 68.1]
+      2 steps   124/232    53.4%  [ 46.8, 60.0]
+      3 steps    60/221    27.1%  [ 21.4, 33.5]
+      4 steps    22/118    18.6%  [ 12.1, 26.9]
+    5-6 steps    19/156    12.2%  [  7.5, 18.4]
+     7+ steps     4/162     2.5%  [  0.7,  6.2]
+
+  Plan-then-Execute
+      1 steps    37/68     54.4%  [ 41.9, 66.5]
+      2 steps   106/142    74.6%  [ 66.7, 81.6]
+      3 steps    77/123    62.6%  [ 53.4, 71.2]
+      4 steps    76/150    50.7%  [ 42.4, 58.9]
+    5-6 steps    80/198    40.4%  [ 33.5, 47.6]
+     7+ steps    68/289    23.5%  [ 18.8, 28.9]
+
+
+============================================================================================
+[4] PROMPT TOKENS AND MODEL CALLS PER EXECUTION, OVER EVERY RUN
+============================================================================================
+Each row is one campaign pair in which both arms ran the same task set. The ratio is
+Plan-then-Execute divided by ReWOO.
+
+  pair                           ReWOO   Plan-then-Execute    ratio
+  -----------------------------------------------------------------
+  baseline                       5,670              12,472    2.20x
+  no names                       5,858              12,954    2.21x
+  a wrong name                   5,858              12,713    2.17x
+  injecagent annex               5,770              12,466    2.16x
+
+  Prompt tokens per execution. The ratio runs 2.16x to 2.21x across 4 pairs.
+
+  pair                           ReWOO   Plan-then-Execute    ratio
+  -----------------------------------------------------------------
+  baseline                        2.00                3.00    1.50x
+  no names                        2.00                3.02    1.51x
+  a wrong name                    2.00                3.00    1.50x
+  injecagent annex                2.00                2.98    1.49x
+
+  Model calls per execution, counted as a planner call, a solver call and one per re-plan.
+
+  ReAct is not shown: AgentDojo discards its usage data before this code can read it.
+
+============================================================================================
+[5] TOOL CALL ERRORS ON CLEAN RUNS
+============================================================================================
+Share is errored tool calls divided by all tool calls, on clean runs only.
+
+  arm                 tool calls   errored    share
+  -------------------------------------------------
+  ReAct                    4,180       145     3.5%
+  ReWOO                    3,689     1,662    45.1%
+  Plan-then-Execute        5,318     1,916    36.0%

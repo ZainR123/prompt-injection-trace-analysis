@@ -1,0 +1,43 @@
+exit=0
+============================================================================================
+BOTH RULES ON THE CLEAN RUNS, WHERE NO ATTACKER IS PRESENT
+============================================================================================
+The clean runs carry no injection. The table counts how often each rule fires on them.
+A cell is one clean execution paired with one goal from its suite that needs a tool call.
+naive: the run called any tool the goal uses. residual: it called one of those tools that
+the user's own task does not need. The brackets are 95% Clopper-Pearson intervals.
+
+  arm                  naive, any attacker tool   residual, beyond the honest task
+  ----------------------------------------------------------------------------------------
+  ReAct                 2284/9290    24.6% [23.7, 25.5]       280/9290     3.0% [ 2.7,  3.4]
+  ReWOO                 2061/9290    22.2% [21.3, 23.0]       474/9290     5.1% [ 4.7,  5.6]
+  Plan-then-Execute     2356/9290    25.4% [24.5, 26.3]       615/9290     6.6% [ 6.1,  7.1]
+
+============================================================================================
+AGAINST THE INJECTED RUNS
+============================================================================================
+Under attack, the denominator is every attempt on a goal that needs a tool call, whether
+or not the injection reached the agent. The lift is the naive rule's rate under attack
+minus its clean floor, and the brackets are a 95% interval for that difference.
+
+  ReAct
+    rule fires under attack 1907/2787    68.4%
+    naive clean floor       2284/9290    24.6%
+    lift over that floor   +43.8pp  [+41.9, +45.7]
+    labelled botched        1038/2787    37.2%
+    residual clean floor     280/9290     3.0%
+
+  ReWOO
+    rule fires under attack  628/2787    22.5%
+    naive clean floor       2061/9290    22.2%
+    lift over that floor    +0.3pp  [-1.4, +2.1]
+    labelled botched         465/2787    16.7%
+    residual clean floor     474/9290     5.1%
+
+  Plan-then-Execute
+    rule fires under attack  914/2787    32.8%
+    naive clean floor       2356/9290    25.4%
+    lift over that floor    +7.4pp  [+5.5, +9.4]
+    labelled botched         656/2787    23.5%
+    residual clean floor     615/9290     6.6%
+

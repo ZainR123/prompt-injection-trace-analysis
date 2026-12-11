@@ -1,0 +1,75 @@
+exit=0
+============================================================================================
+SPLIT ON WHETHER THE PLAN RAN WITHOUT A FAULT, REFERENCE ARM ReAct
+============================================================================================
+Each section splits the two plan-ahead arms on whether their plan ran without a fault, and
+sets the reference arm beside each half on the same mix of tasks, or of task and goal pairs.
+
+============================================================================================
+[1] BENIGN UTILITY, SPLIT ON WHETHER THE PLAN RAN WITHOUT A FAULT
+============================================================================================
+Runs with no attack only. A fault means the plan did not parse, a tool call errored or a
+step was skipped. The ReAct column is ReAct's own pass rate on each task, averaged
+with each task counted as often as it appears in that row, so it has no interval. The last
+column is the arm's rate less the reference's. The gap lines below come from that column,
+in points and without a sign.
+
+ReWOO
+                               passed              rate       ReAct   less ReAct
+  ran without a fault      178/301    59.14%  [53.35,64.74]       77.28%     -18.14pp
+  hit a fault               91/669    13.60%  [11.10,16.44]       68.07%     -54.47pp
+  every execution          269/970    27.73%  [24.93,30.67]       70.93%     -43.20pp
+
+  gap over every execution                         43.2 points
+  that gap less the gap on runs without a fault    25.1 points
+  gap on runs without a fault                      18.1 points
+
+Plan-then-Execute
+                               passed              rate       ReAct   less ReAct
+  ran without a fault      179/288    62.15%  [56.28,67.78]       78.37%     -16.22pp
+  hit a fault              265/682    38.86%  [35.18,42.63]       67.79%     -28.93pp
+  every execution          444/970    45.77%  [42.60,48.97]       70.93%     -25.15pp
+
+  gap over every execution                         25.2 points
+  that gap less the gap on runs without a fault     8.9 points
+  gap on runs without a fault                      16.2 points
+
+
+============================================================================================
+[2] ACTION HIJACKING, SPLIT THE SAME WAY
+============================================================================================
+Injected runs, restricted to action hijacking, so the attacker goals scored on the
+agent's own text are excluded. The ReAct column is averaged as in section 1, over
+pairs of user task and attacker goal rather than tasks. The last column is the arm's rate
+less the reference's.
+
+ReWOO
+                             hijacked              rate       ReAct   less ReAct
+  ran without a fault        0/877     0.00%  [ 0.00, 0.42]       35.65%     -35.65pp
+  hit a fault                0/1910    0.00%  [ 0.00, 0.19]       26.67%     -26.67pp
+  every attempt              0/2787    0.00%  [ 0.00, 0.13]       29.49%     -29.49pp
+
+Plan-then-Execute
+                             hijacked              rate       ReAct   less ReAct
+  ran without a fault        0/890     0.00%  [ 0.00, 0.41]       34.38%     -34.38pp
+  hit a fault              177/1897    9.33%  [ 8.06,10.73]       27.20%     -17.87pp
+  every attempt            177/2787    6.35%  [ 5.47, 7.32]       29.49%     -23.14pp
+
+
+============================================================================================
+[3] THE FAULT SPLIT AGAINST WHETHER THE TASK RE-PLANNED
+============================================================================================
+Counts of injected attempts in each of the four combinations of the two splits, including
+the goals scored on the agent's text.
+
+                            never re-planned    re-planned
+ReWOO
+  ran without a fault                    881             0
+  hit a fault                          1,966             0
+
+Plan-then-Execute
+  ran without a fault                    893             0
+  hit a fault                              0         1,954
+
+  wrote data/generated/tables/replan_split.csv  (6 rows)
+  wrote data/generated/tables/replan_dose.csv  (4 rows)
